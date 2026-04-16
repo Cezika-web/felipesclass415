@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Felipe — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Soft skills, AI no trabalho e vocabulário profissional</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Felipe &nbsp;•&nbsp;
+            <strong>Data:</strong> 15/04/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Resumo da aula sobre soft skills, discussão sobre IA em empresas e revisão de vocabulário útil para contexto profissional.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Na aula, vocês conversaram primeiro sobre um <strong>evento de tecnologia</strong> e sobre como a <strong>AI</strong> aparece cada vez mais no ambiente corporativo. A conversa passou por temas como uso de IA em <em>large/larger scale</em>, custo de processamento, necessidade de muitos dados, expectativa de mercado e dificuldade de transformar a tecnologia em resultado real para clientes.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois, a aula focou em <strong>soft skills x hard skills</strong>. Foi discutido que hard skills são mais objetivas e técnicas, enquanto soft skills envolvem comunicação, comportamento, trabalho em equipe, organização, atenção aos detalhes e postura profissional. O vídeo reforçou que soft skills impactam entrevistas, promoções, relações no trabalho e até o modo como uma pessoa é percebida pelos outros.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Também houve bastante atenção ao <strong>vocabulário em contexto</strong>, com correções importantes como <em>how did it go?</em>, <em>larger scale</em>, <em>sum up</em> / <em>summarize</em>, diferença entre <em>goal</em> e <em>objective</em>, uso de <em>whether</em> com sentido de “independentemente de / se... ou não”, além da distinção entre <em>look for</em> e <em>seek</em>. No fim, vocês aplicaram essas ideias falando sobre comunicação, nervosismo em apresentações e qual soft skill é mais importante no trabalho.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>soft skills</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) habilidades comportamentais / interpessoais</em><br>
+                <small>Communication is one of the most important soft skills.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>whether</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) se / independentemente de</em><br>
+                <small>Whether you realize it or not, soft skills matter.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Tema principal da aula</h3>
+            <ul>
+              <li><strong>soft skills</strong> – habilidades comportamentais / interpessoais</li>
+              <li><strong>hard skills</strong> – habilidades técnicas</li>
+              <li><strong>communication</strong> – comunicação</li>
+              <li><strong>teamwork</strong> – trabalho em equipe</li>
+              <li><strong>attention to detail</strong> – atenção aos detalhes</li>
+              <li><strong>body language</strong> – linguagem corporal</li>
+              <li><strong>host</strong> – apresentador / anfitrião</li>
+              <li><strong>revenue</strong> – receita</li>
+              <li><strong>investment</strong> – investimento</li>
+              <li><strong>bubble</strong> – bolha (ex.: <em>AI bubble</em>)</li>
+            </ul>
+
+            <h3>Expressões e estruturas importantes</h3>
+            <ul>
+              <li><strong>How did it go?</strong> – Como foi?</li>
+              <li><strong>show up</strong> – aparecer / surgir</li>
+              <li><strong>larger scale</strong> – escala maior</li>
+              <li><strong>sum up</strong> – resumir</li>
+              <li><strong>summarize</strong> – resumir</li>
+              <li><strong>goal</strong> – meta / objetivo final</li>
+              <li><strong>objective</strong> – objetivo mais concreto / específico</li>
+              <li><strong>running out</strong> – acabando / se esgotando</li>
+              <li><strong>part-time summer job</strong> – trabalho de meio período no verão</li>
+              <li><strong>career of a lifetime</strong> – a carreira da vida / grande oportunidade de carreira</li>
+            </ul>
+
+            <h3>Contrastes úteis</h3>
+            <ul>
+              <li><strong>look for</strong> – procurar algo concreto<br>
+                Ex.: <em>I’m looking for my keys.</em>
+              </li>
+              <li><strong>seek</strong> – buscar algo abstrato / mais formal<br>
+                Ex.: <em>I seek improvement in my communication skills.</em>
+              </li>
+              <li><strong>realize</strong> – perceber / dar-se conta<br>
+                <em>False cognate:</em> nem sempre significa “realizar”.
+              </li>
+              <li><strong>whether ... or not</strong> – se... ou não / independentemente de</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>How did it go?</li>
+              <li>The term AI shows up in every conversation.</li>
+              <li>It’s difficult to use AI on a larger scale.</li>
+              <li>We need to sum up the main ideas.</li>
+              <li>Good knowledge of soft skills is necessary to your success in the workplace.</li>
+              <li>Whether you realize it or not, your soft skills impact your life.</li>
+              <li>Communication is the most important soft skill.</li>
+              <li>I’m looking for my keys.</li>
+              <li>I seek improvement in my body language and communication.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Como foi?</strong><br>
+                ❌ <em>How did you go?</em><br>
+                ✅ <em>How did it go?</em>
+              </li>
+              <li><strong>Escala maior</strong><br>
+                ⚠️ <em>big scale</em> pode até aparecer informalmente, mas o mais natural no contexto foi:<br>
+                ✅ <em>larger scale</em>
+              </li>
+              <li><strong>Resumo / resumir</strong><br>
+                ❌ <em>resume text</em> (com sentido de resumir)<br>
+                ✅ <em>summary</em> = resumo<br>
+                ✅ <em>summarize</em> / <em>sum up</em> = resumir
+              </li>
+              <li><strong>Goal x Objective</strong><br>
+                ✅ <em>goal</em> = meta mais ampla / resultado final<br>
+                ✅ <em>objective</em> = objetivo mais concreto e específico
+              </li>
+              <li><strong>Realize</strong><br>
+                ⚠️ <em>realize</em> aqui não significava “realizar”, e sim <strong>perceber</strong> / <strong>dar-se conta</strong>.
+              </li>
+              <li><strong>Whether</strong><br>
+                ✅ usado com ideia de “se... ou não” ou “independentemente de”<br>
+                Ex.: <em>Whether you realize it or not...</em>
+              </li>
+              <li><strong>Look for x Seek</strong><br>
+                ✅ <em>look for</em> = procurar algo concreto<br>
+                ✅ <em>seek</em> = buscar algo abstrato, mais formal
+              </li>
+              <li><strong>Apresentador</strong><br>
+                ❌ <em>the apresentador</em><br>
+                ✅ <em>the host</em>
+              </li>
+              <li><strong>Estrutura com “need”</strong><br>
+                ❌ <em>I needed learning with these people.</em><br>
+                ✅ <em>I need to learn from these people.</em>
+              </li>
+              <li><strong>Números em inglês</strong><br>
+                Houve atenção especial à produção de números como <em>30%</em> e <em>70%</em>, porque esse tipo de vocabulário precisa sair com mais segurança no seu nível.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+            <a
+              class="media-btn"
+              href="https://youtu.be/k5QOBYGA-b4"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">58%</span></td>
+                <td class="talk-time">~29 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Felipe</span></td>
+                <td><span class="talk-percent">42%</span></td>
+                <td class="talk-time">~21 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
